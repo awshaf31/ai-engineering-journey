@@ -403,5 +403,12 @@ No AI. Hints from Claude, plus a worked example for `get_price` and for the shap
 - Mistake in my tests: two tests had the same name, so pytest ran only one.
 - - AI used: yes. Hints on the `shorten` bug, naming and docstring, test ideas, and the `startswith` idea with a code skeleton with blanks for `value`. I typed all the code. Claude wrote the final wording of the "Bug I fixed" and "What check50 taught me" lines, and I checked they are true.
 
+## 2026-11-28 — Lesson 05
+- Task 1 (Part A): my prediction (number of lines) / what the real number was / why
+  - Prediction: 3 lines (with help).
+  - Real number: 3 lines (cat names.txt showed Ana, Ben, Cara).
+  - Why: `"w"` erases the file when it opens, so the second run does not make 4 lines. The file is empty again and gets `Ana` and `Ben` again. `"a"` keeps the old data and adds `Cara` at the end. (with help)
+  - AI used: yes. I asked Claude for the Part A answer and the log wording. I made the table myself.
+
 
 

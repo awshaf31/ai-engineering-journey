@@ -410,5 +410,11 @@ No AI. Hints from Claude, plus a worked example for `get_price` and for the shap
   - Why: `"w"` erases the file when it opens, so the second run does not make 4 lines. The file is empty again and gets `Ana` and `Ben` again. `"a"` keeps the old data and adds `Cara` at the end. (with help)
   - AI used: yes. I asked Claude for the Part A answer and the log wording. I made the table myself.
 
+## 2026-11-29 — Lesson 05
+- Task 1 (Part B):
+  - Bug: `read_names` returned `None` because `if not names` ran when the list was empty, before the loop.
+  - `rstrip()` / `strip()`: it returns a new string, so I must assign it back to a variable.
+  - The script run twice: `names.txt` stays at 3 lines because `"w"` overwrites the existing file.
+  - AI used: yes. Claude gave the Part A answer, the log wording, and a fruits example for `read_names`. I typed the code myself.
 
 

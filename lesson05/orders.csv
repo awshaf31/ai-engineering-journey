@@ -1,0 +1,9 @@
+order_id,customer,item,quantity,price
+1,Nimal,notebook,2,150.00
+2,Kamala,pen,10,25.50
+3,Nimal,pen,5,25.50
+4,Saman,bag,1,3200.00
+5,Kamala,notebook,,150.00
+6,Saman,pen,3,abc
+7,Nimal,bag,1,3200.00
+8,Kamala,pen,4,25.50

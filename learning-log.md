@@ -417,4 +417,12 @@ No AI. Hints from Claude, plus a worked example for `get_price` and for the shap
   - The script run twice: `names.txt` stays at 3 lines because `"w"` overwrites the existing file.
   - AI used: yes. Claude gave the Part A answer, the log wording, and a fruits example for `read_names`. I typed the code myself.
 
-
+## 2026-11-30 — Lesson 05
+- Task 2:
+  - `load_rows` returns a list: `list(csv.DictReader(file))` is inside the `with` block. The reader reads from the file, and the file closes when `with` ends. If I returned the reader, it would fail with "I/O operation on closed file". The list holds all the rows, so it is safe after the file is closed. (with help)
+  - Row 5 (`5,Kamala,notebook,,150.00`): `int("")` raises `ValueError`, so Python jumps to the `except (ValueError, KeyError, TypeError):` block, and the row goes to `bad`. The bad row is unchanged: it keeps its original strings (`''` for the quantity), so I can save it later.
+  - Row 1 (`1,Nimal,notebook,2,150.00`): `int("2")` and `float("150.00")` work, so the row goes to `good` as a new dictionary. The other keys (`order_id`, `customer`, `item`) stay the same. `quantity` becomes an `int` (2) and `price` becomes a `float` (150.0).
+  - I used `{**row, ...}` for the good row because it keeps all keys and only replaces two values. A row with a missing `order_id` is not sent to `bad` by mistake. (with help)
+  - `summarise`: revenue 7184.5 and `by_customer` `{'Nimal': 3627.5, 'Kamala': 357.0, 'Saman': 3200.0}`. A bug I had: no `return`, so the function gave `None` and `None["revenue"]` raised `TypeError`.
+  - VS Code debugger: `FileNotFoundError` because the debugger started in the repo folder, not in `lesson05`. Fix: set `"cwd": "${fileDirname}"` in `launch.json`. (with help)
+  - AI used: `summarise` yes (Claude gave a sales-per-shop example and the explanation of `dict.get`). `split_rows` yes for hints (the three bugs). `load_rows`: no (I used the shape of load_scores from the lesson example)

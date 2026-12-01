@@ -1,0 +1,44 @@
+import pytest
+
+
+from orders_report import split_rows
+
+
+def test_split_rows_fake_rows() -> None:
+    rows = [{"order_id": "1", "customer": "Ana", "item": "pen", "quantity": "2", "price": "10.0"},
+    {"order_id": "2", "customer": "Ben", "item": "bag", "quantity": "1", "price": "3200.0"},
+    {"order_id": "3", "customer": "Cara", "item": "nokebook", "quantity": "2", "price": "abc"}]
+    good, bad = split_rows(rows)
+    assert len(good) == 2
+    assert len(bad) == 1
+
+
+def test_split_rows_empty_quantity_is_bad() -> None:
+    rows = [{"order_id": "1", "customer": "Roy", "item": "pen", "quantity": "", "price": "10.0"}]
+    good, bad = split_rows(rows)
+    assert good == []
+    assert bad == rows
+
+
+def test_split_rows_missing_key() -> None:
+    rows = [{"order_id": "1", "customer": "Ren", "item": "notebook", "": "3", "price": "3200.0"}]
+    good, bad = split_rows(rows)
+    assert good == []
+    assert bad == rows
+
+
+def test_split_rows_none_quantity() -> None:
+    rows = [{"order_id": "1", "customer": "Ren", "item": "notebook", "quantity": None, "price": "3200.0"}]
+    good, bad = split_rows(rows)
+    assert good == []
+    assert bad == rows
+
+
+def test_split_rows_int_quantity_float_price_are_good() -> None:
+    rows = [{"order_id": "1", "customer": "Ren", "item": "pen", "quantity": "4", "price": "10.0"}]
+    good, bad = split_rows(rows)
+    assert good[0]["quantity"] == 4
+    assert isinstance(good[0]["quantity"], int)
+    assert good[0]["price"] == 10.0
+    assert isinstance(good[0]["price"], float)
+    assert bad == []

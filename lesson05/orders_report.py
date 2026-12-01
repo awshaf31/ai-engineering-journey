@@ -40,6 +40,12 @@ def get_path(argv: list[str]) -> str:
     return argv[1]
 
 
+def save_rows(path: str, rows: list[dict], fieldnames: list[str]) -> None:
+    with open(path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
 def main() -> None:
     try:
         path = get_path(sys.argv)

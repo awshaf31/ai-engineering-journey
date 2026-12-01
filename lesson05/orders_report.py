@@ -1,4 +1,5 @@
 import csv
+import sys
 
 
 def load_rows(path: str) -> list[dict]:
@@ -30,10 +31,33 @@ def summarise(good: list[dict]) -> dict:
     return {"revenue": revenue, "by_customer": by_customer}
 
 
+def get_path(argv: list[str]) -> str:
+    """Return the path from the command line."""
+    if len(argv) < 2:
+        raise ValueError("Too few arguments")
+    if len(argv) > 2:
+        raise ValueError("Too many arguments")
+    return argv[1]
+
+
 def main() -> None:
-    rows = load_rows("orders.csv")
+    try:
+        path = get_path(sys.argv)
+    except ValueError as error:
+        sys.exit(str(error))
+    try:
+        rows = load_rows(path)
+    except FileNotFoundError:
+        sys.exit("File not found")
     good, bad = split_rows(rows)
-    print(len(good), len(bad))
+    print(f"Rows: {len(rows)}")
+    print(f"Good rows: {len(good)}")
+    print(f"Bad rows: {len(bad)}")
+    summary = summarise(good)
+    print(f"Total revenue: {summary['revenue']:.2f}")
+    by_customer = summary.get("by_customer")
+    top = max(by_customer, key=by_customer.get)
+    print(f"Top customer: {top} ({by_customer[top]:.2f})")
 
 
 if __name__ == "__main__":

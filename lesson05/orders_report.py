@@ -41,10 +41,12 @@ def get_path(argv: list[str]) -> str:
 
 
 def save_rows(path: str, rows: list[dict], fieldnames: list[str]) -> None:
+    """Write rows to a CSV file with a header."""
     with open(path, "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
 
 def main() -> None:
     try:
@@ -55,15 +57,22 @@ def main() -> None:
         rows = load_rows(path)
     except FileNotFoundError:
         sys.exit("File not found")
+
     good, bad = split_rows(rows)
+
     print(f"Rows: {len(rows)}")
     print(f"Good rows: {len(good)}")
     print(f"Bad rows: {len(bad)}")
+
     summary = summarise(good)
     print(f"Total revenue: {summary['revenue']:.2f}")
     by_customer = summary.get("by_customer")
+
     top = max(by_customer, key=by_customer.get)
     print(f"Top customer: {top} ({by_customer[top]:.2f})")
+
+    save_rows("bad_rows.csv", bad, ["order_id", "customer", "item", "quantity", "price"])
+    print(f"Saved {len(bad)} bad rows to bad_rows.csv")
 
 
 if __name__ == "__main__":

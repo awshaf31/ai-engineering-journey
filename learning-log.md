@@ -447,3 +447,42 @@ No AI. Hints from Claude, plus a worked example for `get_price` and for the shap
   - Task 4: yes, hints from Claude on `writer.writeheader()` and `len(bad)`. I typed the code.
   - Task 5: yes, hints from Claude on the asserts, `match=`, and `tmp_path`. I typed the tests.
   - Log wording: yes, Claude helped with the wording of this entry.
+
+### Knowledge check
+
+1. What does `with open(...) as file:` do for you? What can go wrong if you do not use `with`?
+   - The `open()` function opens a file for reading or writing.
+   - The `with` automatically close a file after the operation is completed.
+   - Without `with`, data can stay unsaved, the file can stay open, and an error inside the block can skip closing the file.
+2. What is the difference between modes `"r"`, `"w"` and `"a"`? Which one can delete your data?
+   - "w" : Creates a file or overwrites content (this can delete your data)
+   - "a" : Add new content without deleting existing content.
+   - "r" : Read the file
+3. A line read from a file ends with `\n`. Why does that matter, and how do you fix it?
+   - `print()` prints `\n` as a line break, so you see an extra blank line, and a name in your list keeps `\n` at the end.
+   - Remove it with `.strip()` or `.rstrip()`, as in `read_names`.
+4. What type is every value that `csv.DictReader` gives you? What error do you get when `int("")` fails, and what error do you get when the value is `None`?
+   - Each row is a dictionary, and every value in it is a string (str).
+   - int("") gives ValueError.
+   - When a value is None, trying to convert it like float(None) gives TypeError.
+5. Why does `load_rows` return `list(reader)` **inside** the `with` block?
+   - The file closes when the with block ends, and reader needs the open file to read. `list(reader)` reads the rows into a list before the file closes.
+6. Why do `split_rows` and `summarise` not read or write files? How does that help your tests?
+   - They take data in memory (like lists and dictionaries) and give back lists or summary dictionaries without using files.
+   - In tests, you can pass small fake lists straight to them without making files.
+7. What is `tmp_path`? Why do we use it and not a file in the project folder?
+   - `tmp_path` is a pytest fixture that gives a temporary folder for tests.
+   - It stops test files from staying in your project folder and stops tests from breaking when files change.
+
+-  Hardest part:
+   My hardest part was the tests. I wrote `assert x, y` and `isinstance(...) == 4`.
+   The first one always passed and the second one always failed. I found it
+   when I changed 4 to 5 and saw that the test result did not change. I fixed it
+   with one question per assert: one for the value (`== 4`) and one for the type
+   (`isinstance`). The second hard part was `read_names`: `if not names` was
+   in the wrong place, so it returned `None`. I fixed it by tracing the empty list.
+
+- AI used:
+   Yes. Claude gave the Part A answer, the log wording, and worked examples for
+   `read_names` (fruits) and `summarise` (sales per shop). Claude also gave hints
+   on bugs in Tasks 2–5. I typed all the code myself.

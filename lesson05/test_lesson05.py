@@ -1,7 +1,7 @@
 import pytest
 
 
-from orders_report import split_rows, summarise
+from orders_report import split_rows, summarise, get_path
 
 
 def test_split_rows_fake_rows() -> None:
@@ -56,3 +56,17 @@ def test_summarise_fake_good_rows_revenue_by_customer() -> None:
             {"order_id": "2", "customer": "Ana", "item": "notebook", "quantity": 2, "price": 3200.0}]
     summary = summarise(good)
     assert summary["by_customer"] == {"Ana": 6440.0}
+
+
+def test_get_path_good_case() -> None:
+    assert get_path(["orders_report.py", "orders.csv"]) == "orders.csv"
+
+
+def test_get_path_too_few_arguments_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="Too few"):
+        get_path(["orders_report.py"])
+
+
+def test_get_path_too_many_arguments_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="Too many"):
+        get_path(["orders_report.py", "orders.csv", "bad_rows.csv"])

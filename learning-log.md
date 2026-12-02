@@ -426,3 +426,24 @@ No AI. Hints from Claude, plus a worked example for `get_price` and for the shap
   - `summarise`: revenue 7184.5 and `by_customer` `{'Nimal': 3627.5, 'Kamala': 357.0, 'Saman': 3200.0}`. A bug I had: no `return`, so the function gave `None` and `None["revenue"]` raised `TypeError`.
   - VS Code debugger: `FileNotFoundError` because the debugger started in the repo folder, not in `lesson05`. Fix: set `"cwd": "${fileDirname}"` in `launch.json`. (with help)
   - AI used: `summarise` yes (Claude gave a sales-per-shop example and the explanation of `dict.get`). `split_rows` yes for hints (the three bugs). `load_rows`: no (I used the shape of load_scores from the lesson example)
+
+## 2026-12-01 — Lesson 05
+- Task 3:
+  - `get_path` raises `ValueError` for too few and too many arguments. `main` prints the message with `sys.exit(str(error))`, so there is no traceback.
+  - `key=by_customer.get` means: for each name, Python asks the dictionary for its total money, and `max` compares the totals, not the names.
+  - Bug: I called `get_path(sys.argv)` but did not save the result in a variable, so `nothing.csv` was never used. I also named a variable `sum`, which hides the Python function `sum()`.
+- Task 4:
+  - `newline=""` is used with the `csv` module because without it we can get extra blank lines or broken text.
+  - `"w"` is OK for `bad_rows.csv` because each run should replace the old file with the new bad rows.
+  - Bug: I wrote `writeheader()` and not `writer.writeheader()`, so Python gave `NameError`. The method belongs to the `writer` object.
+  - Bug: `len("bad")` gave 3 because it counts the letters in the word "bad", not the rows in the list `bad`. It must be `len(bad)`.
+- Task 5:
+  - Tests with fake lists need no file because `split_rows` and `summarise` only work with lists and dictionaries in memory.
+  - `tmp_path` is a pytest fixture that gives a temporary folder. I use it so no test file is left in my project folder.
+  - Bug: `assert x, y` is not a comparison. After the comma, `y` is only the failure message, so the test can pass when it should fail. Also `isinstance(...) == 4` means `True == 4`, so the test always fails.
+  - `pytest.raises` is for functions that raise an error. `split_rows` does not raise: it catches the error and puts the row in `bad`.
+- AI used:
+  - Task 3: yes, hints from Claude on `key=`, saving `path`, and the name `sum`. I typed the code.
+  - Task 4: yes, hints from Claude on `writer.writeheader()` and `len(bad)`. I typed the code.
+  - Task 5: yes, hints from Claude on the asserts, `match=`, and `tmp_path`. I typed the tests.
+  - Log wording: yes, Claude helped with the wording of this entry.

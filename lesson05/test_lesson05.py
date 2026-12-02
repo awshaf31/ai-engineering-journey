@@ -1,7 +1,7 @@
 import pytest
 
 
-from orders_report import split_rows, summarise, get_path
+from orders_report import split_rows, summarise, get_path, save_rows, load_rows
 
 
 def test_split_rows_fake_rows() -> None:
@@ -70,3 +70,10 @@ def test_get_path_too_few_arguments_raises_value_error() -> None:
 def test_get_path_too_many_arguments_raises_value_error() -> None:
     with pytest.raises(ValueError, match="Too many"):
         get_path(["orders_report.py", "orders.csv", "bad_rows.csv"])
+
+
+def test_save_then_load_gives_same_rows(tmp_path) -> None:
+    path = str(tmp_path / "out.csv")
+    rows = [{"order_id": "1", "customer": "Ana"}]
+    save_rows(path, rows, ["order_id", "customer"])
+    assert load_rows(path) == rows

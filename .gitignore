@@ -5,3 +5,7 @@ __pycache__/
 bad_rows.csv
 names.txt
 .vscode/
+__pycache__/
+.ptest_cache/
+__pycache__/
+.pytest_cache/
